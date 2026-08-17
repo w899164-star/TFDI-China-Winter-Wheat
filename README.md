@@ -101,4 +101,4 @@ python -m unittest discover -s tests -v
 
 ## Data and licence
 
-The permanent data-archive DOI will be added after the raster and tabular products have been deposited and verified. Third-party datasets must be obtained from the providers cited in the manuscript. Code is released under the MIT License.
+The author-generated raster and tabular products are publicly available from Zenodo under the CC BY 4.0 license at https://doi.org/10.5281/zenodo.21807521. Third-party datasets must be obtained from the providers cited in the manuscript. Code is released under the MIT License.
