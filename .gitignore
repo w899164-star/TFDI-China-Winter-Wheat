@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+config.json
+*.tif
+*.tiff
+*.nc
+*.hdf
+*.h5
+data/
+outputs/

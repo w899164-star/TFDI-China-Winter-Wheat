@@ -1,0 +1,59 @@
+{
+  "inputs": {
+    "samples_csv": "data/feature_space_samples.csv"
+  },
+  "outputs": {
+    "edges_csv": "outputs/fitted_edges.csv",
+    "index_csv": "outputs/calculated_index.csv"
+  },
+  "analysis": {
+    "dau_codes": ["NASAR", "LP", "SCB", "HHHP", "MLYP"],
+    "study_year_start": 2003,
+    "study_year_end": 2022,
+    "doys": [60, 68, 76, 84, 92, 100, 108, 116, 124, 132, 140, 148],
+    "bin_widths": [0.01, 0.02, 0.05],
+    "percentile_pairs": [[99, 1], [95, 5], [90, 10]],
+    "minimum_bin_samples": 50,
+    "lst_min": -50.0,
+    "lst_max": 80.0,
+    "clip_index_to_unit_interval": true
+  },
+  "correlation": {
+    "input_csv": "data/correlation_samples.csv",
+    "output_csv": "outputs/correlation_fdr.csv",
+    "group_columns": ["reference_family", "index", "pixel_id"],
+    "family_columns": ["reference_family", "index"],
+    "index_column": "index_value",
+    "reference_column": "reference_value"
+  },
+  "trend": {
+    "input_csv": "data/monthly_index.csv",
+    "output_csv": "outputs/trend_fdr.csv",
+    "group_columns": ["index", "pixel_id", "dau"],
+    "value_column": "value",
+    "minimum_years": 14
+  },
+  "xgboost": {
+    "input_csv": "data/driver_table.csv",
+    "importance_csv": "outputs/xgboost_importance.csv",
+    "summary_json": "outputs/xgboost_summary.json",
+    "target": "TFDI_slope",
+    "domain_column": "dau",
+    "include_national": true,
+    "predictors": ["Pre_slope", "SSR_slope", "Tem_slope", "RH_slope", "DEM", "Slope", "Aspect", "Sand", "Clay", "BulkDensity"],
+    "random_state": 42,
+    "search_iterations": 40,
+    "cumulative_importance": 0.9
+  },
+  "sem": {
+    "input_csv": "data/sem_table.csv",
+    "coefficients_csv": "outputs/sem_path_coefficients.csv",
+    "effects_csv": "outputs/sem_total_effects.csv",
+    "drivers": ["SSR", "Tem", "RH", "Pre", "DEM", "Clay", "Sand"],
+    "lst_column": "LST",
+    "sif_column": "SIF",
+    "target_column": "TFDI",
+    "domain_column": "dau",
+    "include_national": true
+  }
+}
