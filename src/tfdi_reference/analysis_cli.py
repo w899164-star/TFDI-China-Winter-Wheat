@@ -17,7 +17,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Reference analysis workflows")
     parser.add_argument(
         "command",
-        choices=["correlation", "trend", "xgboost", "sem"],
+        choices=[
+            "correlation",
+            "trend",
+            "paired-effect",
+            "mask-representation",
+            "edge-consistency",
+            "xgboost",
+            "sem",
+        ],
     )
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
@@ -47,6 +55,61 @@ def main() -> None:
             annual,
             settings["group_columns"],
             minimum_years=settings["minimum_years"],
+        )
+        write_frame(result, resolve_config_path(config, settings["output_csv"]))
+
+    elif args.command == "paired-effect":
+        from .robustness import paired_delta_r_by_group
+
+        settings = config["paired_effect"]
+        frame = pd.read_csv(resolve_config_path(config, settings["input_csv"]))
+        result = paired_delta_r_by_group(
+            frame,
+            settings["group_columns"],
+            settings["tfdi_column"],
+            settings["tvdi_column"],
+            settings["longitude_column"],
+            settings["latitude_column"],
+            tuple(settings["block_sizes_deg"]),
+            settings["primary_block_size_deg"],
+            settings["bootstrap_reps"],
+            settings["random_state"],
+        )
+        write_frame(
+            result.summary,
+            resolve_config_path(config, settings["summary_csv"]),
+        )
+        write_frame(
+            result.block_sensitivity,
+            resolve_config_path(config, settings["block_sensitivity_csv"]),
+        )
+
+    elif args.command == "mask-representation":
+        from .robustness import summarize_mask_representation
+
+        settings = config["mask_representation"]
+        frame = pd.read_csv(resolve_config_path(config, settings["input_csv"]))
+        result = summarize_mask_representation(
+            frame,
+            settings["domain_column"],
+            settings["mapped_column"],
+            settings["retained_column"],
+        )
+        write_frame(result, resolve_config_path(config, settings["output_csv"]))
+
+    elif args.command == "edge-consistency":
+        from .robustness import audit_edge_ordering
+
+        settings = config["edge_consistency"]
+        fits = pd.read_csv(resolve_config_path(config, settings["fits_csv"]))
+        points = pd.read_csv(resolve_config_path(config, settings["points_csv"]))
+        result = audit_edge_ordering(
+            fits,
+            points,
+            settings["group_columns"],
+            settings["edge_column"],
+            settings["vi_column"],
+            settings["temperature_column"],
         )
         write_frame(result, resolve_config_path(config, settings["output_csv"]))
 

@@ -4,7 +4,8 @@ stage,purpose,input,code,output
 3,Calculate dimensionless drought index,Feature-space samples and fitted edges,src/tfdi_reference/core.py,outputs/calculated_index.csv
 4,Validation correlation and FDR,Paired index and reference series,src/tfdi_reference/statistics.py,outputs/correlation_fdr.csv
 5,MAM trend and FDR,Monthly index table,src/tfdi_reference/trend.py,outputs/trend_fdr.csv
-6,XGBoost driver attribution,Pixel-wise trend and environmental predictor table,src/tfdi_reference/xgboost_model.py,Importance and model-summary files
-7,Observed-variable structural path analysis,Selected drivers plus LST SIF and TFDI,src/tfdi_reference/sem_model.py,Standardized path coefficients and association decompositions
-8,Command-line orchestration,config.json,src/tfdi_reference/cli.py; src/tfdi_reference/analysis_cli.py,Configured output files
-9,Reference-workflow validation,Synthetic input tables,tests,Unit-test pass/fail report
+6,Second-round robustness summaries,Annual DAU area paired correlation pixels and selected edge tables,src/tfdi_reference/robustness.py,Mask representation paired delta-r intervals and edge-ordering checks
+7,XGBoost driver attribution,Pixel-wise trend and environmental predictor table,src/tfdi_reference/xgboost_model.py,Importance and model-summary files
+8,Observed-variable structural path analysis,Selected drivers plus LST SIF and TFDI,src/tfdi_reference/sem_model.py,Standardized path coefficients and association decompositions
+9,Command-line orchestration,config.json,src/tfdi_reference/cli.py; src/tfdi_reference/analysis_cli.py,Configured output files
+10,Reference-workflow validation,Synthetic input tables,tests,Unit-test pass/fail report

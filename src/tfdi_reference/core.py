@@ -62,6 +62,7 @@ def _linear_fit(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float]:
 def fit_group_edges(group: pd.DataFrame, analysis: dict[str, Any]) -> dict[str, Any]:
     vi = group["vi"].to_numpy(dtype=float)
     lst = group["lst"].to_numpy(dtype=float)
+    minimum_edge_points = int(analysis.get("minimum_edge_points", 4))
     best: dict[str, Any] | None = None
 
     for width in analysis["bin_widths"]:
@@ -81,13 +82,13 @@ def fit_group_edges(group: pd.DataFrame, analysis: dict[str, Any]) -> dict[str, 
                 x_values.append((edges[current_bin] + edges[current_bin + 1]) / 2)
                 dry_values.append(np.percentile(selected, upper_pct))
                 wet_values.append(np.percentile(selected, lower_pct))
-            if len(x_values) < 2:
+            if len(x_values) < minimum_edge_points:
                 continue
 
             x = np.asarray(x_values)
             dry_slope, dry_intercept, dry_r2 = _linear_fit(x, np.asarray(dry_values))
             wet_slope, wet_intercept, wet_r2 = _linear_fit(x, np.asarray(wet_values))
-            score = float(np.nanmean([dry_r2, wet_r2]))
+            score = float(dry_r2 + wet_r2)
             candidate = {
                 "bin_width": width,
                 "upper_percentile": upper_pct,
@@ -106,7 +107,10 @@ def fit_group_edges(group: pd.DataFrame, analysis: dict[str, Any]) -> dict[str, 
                 best = candidate
 
     if best is None:
-        raise ValueError("No parameter combination produced at least two valid vegetation-index bins")
+        raise ValueError(
+            "No parameter combination produced the configured minimum number "
+            "of valid dry- and wet-edge points"
+        )
     return best
 
 

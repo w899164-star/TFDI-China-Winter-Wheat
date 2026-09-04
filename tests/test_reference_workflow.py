@@ -23,8 +23,9 @@ class ReferenceWorkflowTest(unittest.TestCase):
             "bin_widths": [0.1],
             "percentile_pairs": [[90, 10]],
             "minimum_bin_samples": 10,
-            "lst_min": -50.0,
-            "lst_max": 80.0,
+            "minimum_edge_points": 4,
+            "lst_min": -10.0,
+            "lst_max": 60.0,
             "clip_index_to_unit_interval": True,
         }
         rng = np.random.default_rng(42)

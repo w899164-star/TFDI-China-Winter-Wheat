@@ -14,8 +14,9 @@
     "bin_widths": [0.01, 0.02, 0.05],
     "percentile_pairs": [[99, 1], [95, 5], [90, 10]],
     "minimum_bin_samples": 50,
-    "lst_min": -50.0,
-    "lst_max": 80.0,
+    "minimum_edge_points": 4,
+    "lst_min": -10.0,
+    "lst_max": 60.0,
     "clip_index_to_unit_interval": true
   },
   "correlation": {
@@ -32,6 +33,36 @@
     "group_columns": ["index", "pixel_id", "dau"],
     "value_column": "value",
     "minimum_years": 14
+  },
+  "paired_effect": {
+    "input_csv": "data/paired_correlation_pixels.csv",
+    "summary_csv": "outputs/paired_delta_r_summary.csv",
+    "block_sensitivity_csv": "outputs/paired_delta_r_block_sensitivity.csv",
+    "group_columns": ["dataset", "group", "domain"],
+    "tfdi_column": "r_tfdi",
+    "tvdi_column": "r_tvdi",
+    "longitude_column": "longitude",
+    "latitude_column": "latitude",
+    "block_sizes_deg": [0.5, 1.0, 2.0],
+    "primary_block_size_deg": 1.0,
+    "bootstrap_reps": 5000,
+    "random_state": 20260903
+  },
+  "mask_representation": {
+    "input_csv": "data/annual_mask_area_by_dau.csv",
+    "output_csv": "outputs/pooled_mask_area_by_dau.csv",
+    "domain_column": "dau",
+    "mapped_column": "mapped_wheat_area_km2",
+    "retained_column": "retained_wheat_area_km2"
+  },
+  "edge_consistency": {
+    "fits_csv": "data/selected_edge_fits.csv",
+    "points_csv": "data/selected_edge_points.csv",
+    "output_csv": "outputs/selected_edge_consistency.csv",
+    "group_columns": ["index", "dau", "doy"],
+    "edge_column": "edge",
+    "vi_column": "vi",
+    "temperature_column": "lst"
   },
   "xgboost": {
     "input_csv": "data/driver_table.csv",

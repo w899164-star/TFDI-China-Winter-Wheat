@@ -1,6 +1,6 @@
 # TFDI China Winter Wheat — manuscript-method reference implementation
 
-This repository provides concise Python reference implementations of the principal methods described in the manuscript. It covers representative preprocessing, five-DAU edge fitting, index calculation, validation correlations, trend analysis, temporal-autocorrelation adjustment, false-discovery-rate control, XGBoost attribution, and observed-variable structural path analysis.
+This repository provides concise Python reference implementations of the principal methods described in the manuscript. It covers representative preprocessing, five-DAU edge fitting, index calculation, validation correlations, trend analysis, temporal-autocorrelation adjustment, false-discovery-rate control, paired index comparisons with spatial block uncertainty, mask representation, selected-edge consistency checks, XGBoost attribution, and observed-variable structural path analysis.
 
 This is a **manuscript-method reference implementation**, not a byte-for-byte reconstruction of previously generated raster products. Large rasters and third-party inputs are not stored on GitHub.
 
@@ -19,7 +19,8 @@ This is a **manuscript-method reference implementation**, not a byte-for-byte re
 - Pools valid 2003–2022 observations within each `index × DAU × DOY` group.
 - Searches configured bin widths and dry/wet percentile pairs.
 - Requires at least `N` observations per vegetation-index bin.
-- Fits dry and wet edges by ordinary least squares and selects the largest mean edge R².
+- Requires at least four valid points for each candidate dry and wet edge.
+- Fits dry and wet edges by ordinary least squares and selects the largest sum of the two edge R² values.
 - Calculates the dimensionless drought index from the selected local edges.
 
 The reference workflow uses one complete local sample pool for each DAU.
@@ -38,6 +39,14 @@ The reference workflow uses one complete local sample pool for each DAU.
 - Calculates the Theil–Sen slope.
 - Applies trend-free prewhitening using the non-negative lag-1 autocorrelation of the detrended series.
 - Evaluates the monotonic trend with Kendall's tau and applies BH-FDR correction.
+
+### `robustness.py`
+
+- Pools annual mapped and retained winter-wheat areas by DAU.
+- Compares paired TFDI and TVDI correlation coefficients on identical valid pixels using `delta_r = r_TFDI - r_TVDI`.
+- Estimates confidence intervals for the paired mean difference using configurable spatial block bootstrap settings.
+- Checks whether archived selected dry edges remain above their corresponding wet edges over the shared vegetation-index domain.
+- Operates on explicit tabular inputs so file locations remain configuration-driven and no machine-specific paths are embedded.
 
 ### `xgboost_model.py`
 
@@ -68,6 +77,9 @@ python -m tfdi_reference.cli fit-edges --config config.json
 python -m tfdi_reference.cli calculate-index --config config.json
 python -m tfdi_reference.analysis_cli correlation --config config.json
 python -m tfdi_reference.analysis_cli trend --config config.json
+python -m tfdi_reference.analysis_cli paired-effect --config config.json
+python -m tfdi_reference.analysis_cli mask-representation --config config.json
+python -m tfdi_reference.analysis_cli edge-consistency --config config.json
 python -m tfdi_reference.analysis_cli xgboost --config config.json
 python -m tfdi_reference.analysis_cli sem --config config.json
 ```
@@ -79,6 +91,9 @@ On Windows PowerShell, use `$env:PYTHONPATH = "src"` instead of `export PYTHONPA
 - Feature-space table: `index`, `dau`, `doy`, `year`, `vi`, `lst`.
 - Correlation table: `reference_family` (dataset/depth/SPI-scale identifier), `index`, `pixel_id`, `index_value`, and `reference_value`.
 - Monthly trend table: configured identifiers, `year`, `month`, `value`.
+- Paired-effect table: configured grouping fields, `longitude`, `latitude`, `r_tfdi`, and `r_tvdi`.
+- Mask-representation table: `year`, `dau`, `mapped_wheat_area_km2`, and `retained_wheat_area_km2`.
+- Edge-consistency tables: selected edge coefficients and their corresponding dry/wet percentile points, joined by `index`, `dau`, and `doy`.
 - Driver table: `dau`, `TFDI_slope`, `Pre_slope`, `SSR_slope`, `Tem_slope`, `RH_slope`, `DEM`, `Slope`, `Aspect`, `Sand`, `Clay`, `BulkDensity`.
 - Structural-path table: `dau`, selected drivers, `LST`, `SIF`, and `TFDI`.
 
@@ -88,8 +103,9 @@ On Windows PowerShell, use `$env:PYTHONPATH = "src"` instead of `export PYTHONPA
 - Calculated drought-index samples.
 - Correlation, nominal/effective sample size, p-value, and BH-adjusted q-value.
 - Theil–Sen slope, Kendall's tau, valid-year count, p-value, and q-value.
+- DAU-level mask representation, paired `delta_r` summaries, spatial block bootstrap sensitivity, and selected-edge ordering checks.
 - XGBoost hyperparameters, cross-validation R², permutation importance, and selected features.
-- Standardized structural-path coefficients and decomposed total effects.
+- Standardized structural-path coefficients and decomposed modeled total associations.
 
 ## Tests
 
