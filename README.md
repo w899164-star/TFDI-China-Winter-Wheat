@@ -117,4 +117,6 @@ python -m unittest discover -s tests -v
 
 ## Data and licence
 
-The author-generated raster and tabular products are publicly available from Zenodo under the CC BY 4.0 license at https://doi.org/10.5281/zenodo.21807521. Third-party datasets must be obtained from the providers cited in the manuscript. Code is released under the MIT License.
+The version 1.1.1 author-generated raster and tabular archive is publicly available from Zenodo under the CC BY 4.0 license at https://doi.org/10.5281/zenodo.22537584. Third-party datasets must be obtained from the providers cited in the manuscript. Code is released under the MIT License.
+
+The additional matched TFDI–TVDI trend comparison in **Supplementary Text S12 and Table S20** is provided in [`supplementary/table_s20`](supplementary/table_s20). That folder contains the two source-statistics CSVs (CC BY 4.0), a dedicated calculation script (MIT), configuration, and reproducibility instructions. These additional files are not part of the unchanged Zenodo 1.1.1 archive. Its existing monthly products and archived TFDI outputs supply the inputs; the script regenerates the TVDI trends and comparison summaries locally. Use this dedicated workflow, rather than the general `trend.py` demonstration, to reproduce Table S20.

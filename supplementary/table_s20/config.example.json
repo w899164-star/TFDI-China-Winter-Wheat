@@ -1,0 +1,18 @@
+{
+  "data_root": "../../../Zenodo_Raw_Folder_Clean_v1",
+  "output_directory": "../../outputs/table_s20",
+  "tfdi_slope": "data/04_validation_and_trend_outputs/trend_outputs_original/TFDI_MAM_Trend_Results_StaticOnly/Trend_Results_min14y/Season_MAM/sen_slope_min14y.tif",
+  "tfdi_p": "data/05_robustness_outputs/autocorrelation_FDR_and_mask/correlation_and_trend_FDR/TFDI_MAM_p_tfpw.tif",
+  "tfdi_q": "data/05_robustness_outputs/autocorrelation_FDR_and_mask/correlation_and_trend_FDR/TFDI_MAM_q_bh_after_tfpw.tif",
+  "monthly_directories": {
+    "TFDI": "data/03_indices_monthly_MAM/TFDI",
+    "TVDI": "data/03_indices_monthly_MAM/TVDI"
+  },
+  "region_support_rasters": {
+    "HHHP": "data/05_robustness_outputs/autocorrelation_FDR_and_mask/correlation_and_trend_FDR/trend_7class_TFPW_FDR_q005/TFDI_MAM_Trend_Classification_HHHP_TFPW_FDR_q005.tif",
+    "MLYP": "data/05_robustness_outputs/autocorrelation_FDR_and_mask/correlation_and_trend_FDR/trend_7class_TFPW_FDR_q005/TFDI_MAM_Trend_Classification_MLYP_TFPW_FDR_q005.tif",
+    "SCB": "data/05_robustness_outputs/autocorrelation_FDR_and_mask/correlation_and_trend_FDR/trend_7class_TFPW_FDR_q005/TFDI_MAM_Trend_Classification_SCB_TFPW_FDR_q005.tif",
+    "LP": "data/05_robustness_outputs/autocorrelation_FDR_and_mask/correlation_and_trend_FDR/trend_7class_TFPW_FDR_q005/TFDI_MAM_Trend_Classification_LP_TFPW_FDR_q005.tif",
+    "NASAR": "data/05_robustness_outputs/autocorrelation_FDR_and_mask/correlation_and_trend_FDR/trend_7class_TFPW_FDR_q005/TFDI_MAM_Trend_Classification_NASAR_TFPW_FDR_q005.tif"
+  }
+}
